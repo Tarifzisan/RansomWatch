@@ -1,0 +1,6 @@
+test_folder/
+*.csv
+out.txt
+__pycache__/
+.pytest_cache/
+venv/
