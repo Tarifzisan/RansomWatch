@@ -4,6 +4,8 @@ from pathlib import Path
 from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
+import suspects
+
 WINDOW = 10        # seconds
 THRESHOLD = 60     # alert score
 SLOW_WINDOW = 300  # seconds, to catch slow attacks
@@ -88,6 +90,7 @@ class Detector(FileSystemEventHandler):
             with open("alerts.csv", "a", newline="", encoding="utf-8") as f:
                 csv.writer(f).writerow([time.strftime("%F %T"), min(score, 100), touched])
             print(f"\n[ALERT] score={min(score, 100)}, {touched} files\n", flush=True)
+            suspects.report()
 
     def on_modified(self, e):
         if not e.is_directory: self.record("modified", e.src_path)
@@ -107,6 +110,7 @@ if __name__ == "__main__":
     obs = Observer()
     obs.schedule(Detector(), str(folder), recursive=True)
     obs.start()
+    suspects.start()
     print(f"Watching {folder.resolve()} (Ctrl+C to stop)", flush=True)
     try:
         while True: time.sleep(1)
