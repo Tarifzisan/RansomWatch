@@ -3,6 +3,7 @@
 A small ransomware early warning prototype. It watches a folder, scores suspicious file activity and shows alerts on a local web dashboard.
 
 ## Features
+- Lists suspect processes on alert (heuristic, based on write counts)
 - Real-time file monitoring (Watchdog)
 - Mass change, suspicious extension, entropy and file header checks
 - Canary (decoy) file
@@ -18,4 +19,4 @@ A small ransomware early warning prototype. It watches a folder, scores suspicio
 The simulator only changes dummy files that it creates inside `test_folder`.
 
 ## Limitations
-This is a learning project, not a replacement for antivirus or backups. It cannot identify or stop the responsible process, and it has only been tested with a simulator.
+This is a learning project, not a replacement for antivirus or backups. It cannot stop processes, and its suspect list is only a guess (in one test a browser ranked alongside the simulator).
